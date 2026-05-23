@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusIQ — College Discovery Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #050b18;
+            --bg2: #0a1628;
+            --bg3: #0d1a30;
+            --card: #111e35;
+            --card2: #162440;
+            --card3: #1b2d4f;
+            --border: #1e3056;
+            --border2: #2a4270;
+            --border3: #3a5590;
+            --neon: #00d4ff;
+            --neon2: #7c3aed;
+            --neon3: #06ffa5;
+            --neon4: #ff6b9d;
+            --text: #e8f0fe;
+            --text2: #8ba3cc;
+            --text3: #4a6a9e;
+            --gold: #fbbf24;
+            --red: #f87171;
+            --green: #34d399;
+            --orange: #fb923c;
+            --glow: 0 0 30px rgba(0, 212, 255, 0.15);
+        }
+
+        html,
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg2)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border2);
+            border-radius: 3px
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font-family: 'DM Sans', sans-serif
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(5, 11, 24, 0.9);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 66px
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, var(--neon) 0%, var(--neon2) 60%, var(--neon3) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            cursor: pointer
+        }
+
+        .logo span {
+            opacity: .6;
+            font-size: .75rem;
+            font-weight: 400;
+            -webkit-text-fill-color: var(--text3);
+            margin-left: .4rem;
+            letter-spacing: .15em
+        }
+
+        .nav-links {
+            display: flex;
+            gap: .25rem
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text2);
+            font-size: .875rem;
+            padding: .55rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .2s;
+            position: relative;
+            letter-spacing: .01em
+        }
+
+        .nav-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, .04)
+        }
+
+        .nav-btn.active {
+            color: var(--neon)
+        }
+
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: var(--neon);
+            border-radius: 2px 2px 0 0
+        }
+
+        /* ── PAGES ── */
+        .page {
+            display: none;
+            animation: fadeIn .35s ease
+        }
+
+        .page.active {
+            display: block
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .5
+            }
+        }
+
+        /* ── HERO ── */
+        .hero {
+            padding: 6rem 2rem 4.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(0, 212, 255, .055) 0%, rgba(124, 58, 237, .03) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .hero-glow2 {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, .04) 0%, transparent 70%);
+            pointer-events: none
+        }
+
+        .hero>* {
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(0, 212, 255, .07);
+            border: 1px solid rgba(0, 212, 255, .18);
+            border-radius: 100px;
+            padding: .4rem 1.1rem;
+            font-size: .72rem;
+            color: var(--neon);
+            margin-bottom: 1.75rem;
+            letter-spacing: .08em;
+            font-weight: 500
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--neon);
+            border-radius: 50%;
+            animation: pulse 2s infinite
+        }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.06;
+            letter-spacing: -2px;
+            margin-bottom: 1.25rem
+        }
+
+        .hero-title .grad {
+            background: linear-gradient(125deg, var(--neon), var(--neon2) 50%, var(--neon3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .hero-sub {
+            color: var(--text2);
+            font-size: 1.1rem;
+            max-width: 520px;
+            margin: 0 auto 2.75rem;
+            line-height: 1.75;
+            font-weight: 300
+        }
+
+        .hero-search {
+            max-width: 660px;
+            margin: 0 auto;
+            position: relative
+        }
+
+        .hero-search input {
+            width: 100%;
+            padding: 1.15rem 1.5rem 1.15rem 3.6rem;
+            background: rgba(17, 30, 53, .9);
+            border: 1.5px solid var(--border2);
+            border-radius: 18px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: all .3s;
+            letter-spacing: .01em
+        }
+
+        .hero-search input:focus {
+            border-color: var(--neon);
+            box-shadow: 0 0 0 4px rgba(0, 212, 255, .1), var(--glow)
+        }
+
+        .hero-search input::placeholder {
+            color: var(--text3)
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.15rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text3);
+            font-size: 1.15rem;
+            pointer-events: none
+        }
+
+        .hero-search-btn {
+            position: absolute;
+            right: .6rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: .7rem 1.6rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: .9rem;
+            letter-spacing: .02em;
+            transition: all .2s
+        }
+
+        .hero-search-btn:hover {
+            opacity: .85;
+            transform: translateY(-50%) scale(1.02)
+        }
+
+        /* STATS */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            padding: 1.5rem 2rem 3rem;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            text-align: center
+        }
+
+        .stat-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon), var(--neon3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .stat-label {
+            font-size: .72rem;
+            color: var(--text3);
+            letter-spacing: .1em;
+            margin-top: .25rem;
+            font-weight: 500
+        }
+
+        /* MAIN */
+        .main {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem
+        }
+
+        .section-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.75rem
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700
+        }
+
+        .badge {
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: .3rem .85rem;
+            font-size: .72rem;
+            color: var(--text3);
+            letter-spacing: .04em
+        }
+
+        /* FILTERS */
+        .filter-bar {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px
+        }
+
+        .filter-label {
+            font-size: .7rem;
+            color: var(--text3);
+            font-weight: 600;
+            letter-spacing: .1em;
+            margin-right: .25rem
+        }
+
+        .chip {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: .42rem 1rem;
+            font-size: .78rem;
+            color: var(--text2);
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .chip:hover {
+            border-color: var(--neon);
+            color: var(--neon)
+        }
+
+        .chip.active {
+            background: rgba(0, 212, 255, .1);
+            border-color: var(--neon);
+            color: var(--neon)
+        }
+
+        .fsel {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: .42rem 1rem;
+            font-size: .78rem;
+            color: var(--text2);
+            cursor: pointer;
+            outline: none;
+            transition: all .2s;
+            appearance: none;
+            padding-right: 1.8rem;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a6a9e'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right .75rem center
+        }
+
+        .fsel:focus {
+            border-color: var(--neon)
+        }
+
+        .fsel option {
+            background: var(--card)
+        }
+
+        /* COLLEGE GRID */
+        .college-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 1.25rem
+        }
+
+        .college-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform .3s ease, border-color .3s, box-shadow .3s;
+            animation: slideUp .4s ease both
+        }
+
+        .college-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border3);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, .5), var(--glow)
+        }
+
+        .card-banner {
+            height: 110px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .card-banner-emoji {
+            font-size: 2.8rem;
+            position: relative;
+            z-index: 1
+        }
+
+        .card-nirf {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(0, 212, 255, .08);
+            border: 1px solid rgba(0, 212, 255, .2);
+            border-radius: 8px;
+            padding: .2rem .65rem;
+            font-size: .68rem;
+            color: var(--neon);
+            font-weight: 500;
+            letter-spacing: .04em
+        }
+
+        .card-type {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            border-radius: 8px;
+            padding: .2rem .65rem;
+            font-size: .68rem;
+            font-weight: 600;
+            letter-spacing: .04em
+        }
+
+        .type-IIT {
+            background: rgba(6, 255, 165, .08);
+            border: 1px solid rgba(6, 255, 165, .2);
+            color: var(--neon3)
+        }
+
+        .type-NIT {
+            background: rgba(124, 58, 237, .1);
+            border: 1px solid rgba(124, 58, 237, .25);
+            color: #a78bfa
+        }
+
+        .type-Private {
+            background: rgba(251, 191, 36, .08);
+            border: 1px solid rgba(251, 191, 36, .2);
+            color: var(--gold)
+        }
+
+        .type-Deemed {
+            background: rgba(248, 113, 113, .08);
+            border: 1px solid rgba(248, 113, 113, .2);
+            color: var(--red)
+        }
+
+        .card-body {
+            padding: 1.35rem 1.35rem 1.15rem
+        }
+
+        .card-row1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: .5rem
+        }
+
+        .c-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.3;
+            flex: 1;
+            margin-right: .5rem
+        }
+
+        .card-arrow {
+            color: var(--text3);
+            font-size: 1.1rem;
+            transition: all .25s;
+            margin-top: .15rem
+        }
+
+        .college-card:hover .card-arrow {
+            color: var(--neon);
+            transform: translateX(4px)
+        }
+
+        .c-loc {
+            font-size: .77rem;
+            color: var(--text3);
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .3rem
+        }
+
+        .card-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .7rem;
+            margin-bottom: 1rem
+        }
+
+        .meta-box {
+            background: var(--bg3);
+            border-radius: 10px;
+            padding: .65rem .8rem
+        }
+
+        .meta-lbl {
+            font-size: .63rem;
+            color: var(--text3);
+            letter-spacing: .07em;
+            margin-bottom: .25rem;
+            font-weight: 600
+        }
+
+        .meta-val {
+            font-size: .9rem;
+            font-weight: 500
+        }
+
+        .card-courses {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .35rem
+        }
+
+        .course-tag {
+            background: rgba(124, 58, 237, .12);
+            border: 1px solid rgba(124, 58, 237, .25);
+            border-radius: 6px;
+            padding: .18rem .55rem;
+            font-size: .68rem;
+            color: #c4b5fd
+        }
+
+        /* EMPTY */
+        .empty-state {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text3)
+        }
+
+        .empty-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem
+        }
+
+        .empty-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            color: var(--text2);
+            margin-bottom: .5rem
+        }
+
+        /* ── DETAIL PAGE ── */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: .5rem 1.1rem;
+            color: var(--text2);
+            cursor: pointer;
+            font-size: .85rem;
+            margin-bottom: 1.75rem;
+            transition: all .2s
+        }
+
+        .back-btn:hover {
+            border-color: var(--neon);
+            color: var(--neon)
+        }
+
+        .detail-hero {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .detail-hero::before {
+            content: attr(data-bg);
+            position: absolute;
+            right: 2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 7rem;
+            opacity: .08;
+            pointer-events: none
+        }
+
+        .detail-hero-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 24px 24px 0 0
+        }
+
+        .d-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: .6rem
+        }
+
+        .d-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-bottom: 1.5rem
+        }
+
+        .d-badge {
+            border-radius: 8px;
+            padding: .25rem .75rem;
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .04em
+        }
+
+        .d-desc {
+            color: var(--text2);
+            font-size: .925rem;
+            line-height: 1.75;
+            max-width: 680px;
+            margin-bottom: 2rem
+        }
+
+        .d-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem
+        }
+
+        .d-stat {
+            background: var(--bg3);
+            border-radius: 14px;
+            padding: 1.1rem;
+            text-align: center
+        }
+
+        .d-stat-v {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--neon)
+        }
+
+        .d-stat-l {
+            font-size: .68rem;
+            color: var(--text3);
+            letter-spacing: .07em;
+            margin-top: .3rem;
+            font-weight: 600
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            color: var(--text3);
+            font-size: .875rem;
+            padding: .85rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all .2s;
+            letter-spacing: .01em
+        }
+
+        .tab.active {
+            color: var(--neon);
+            border-bottom-color: var(--neon)
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--text)
+        }
+
+        .tab-panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 18px 18px;
+            padding: 1.75rem;
+            display: none
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn .25s ease
+        }
+
+        .dt {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .dt th {
+            text-align: left;
+            font-size: .68rem;
+            color: var(--text3);
+            letter-spacing: .08em;
+            padding: .9rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600
+        }
+
+        .dt td {
+            padding: 1rem .9rem;
+            font-size: .875rem;
+            border-bottom: 1px solid rgba(30, 48, 86, .5);
+            vertical-align: middle
+        }
+
+        .dt tr:last-child td {
+            border-bottom: none
+        }
+
+        .dt tr:hover td {
+            background: var(--bg3)
+        }
+
+        .pl-row {
+            margin-bottom: 1.75rem
+        }
+
+        .pl-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .45rem
+        }
+
+        .pl-branch {
+            font-weight: 500;
+            font-size: .9rem
+        }
+
+        .pl-high {
+            font-size: .8rem;
+            color: var(--text3)
+        }
+
+        .pl-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: .78rem;
+            color: var(--text3);
+            margin-bottom: .5rem
+        }
+
+        .pl-bar {
+            background: var(--bg3);
+            border-radius: 100px;
+            height: 7px
+        }
+
+        .pl-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--neon), var(--neon3))
+        }
+
+        .review {
+            background: var(--bg3);
+            border-radius: 14px;
+            padding: 1.35rem;
+            margin-bottom: .85rem
+        }
+
+        .rev-head {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            margin-bottom: .85rem
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: .82rem;
+            flex-shrink: 0
+        }
+
+        .rev-name {
+            font-weight: 500;
+            font-size: .9rem
+        }
+
+        .rev-batch {
+            font-size: .73rem;
+            color: var(--text3);
+            margin-top: .15rem
+        }
+
+        .rev-rating {
+            margin-left: auto;
+            color: var(--gold);
+            font-size: .85rem
+        }
+
+        .rev-text {
+            font-size: .875rem;
+            color: var(--text2);
+            line-height: 1.7
+        }
+
+        /* ── PREDICTOR ── */
+        .pred-wrap {
+            max-width: 740px;
+            margin: 0 auto
+        }
+
+        .pred-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 2.25rem;
+            margin-bottom: 1.5rem
+        }
+
+        .pred-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: .6rem;
+            letter-spacing: -0.5px
+        }
+
+        .pred-sub {
+            color: var(--text2);
+            font-size: .925rem;
+            margin-bottom: 2.25rem;
+            line-height: 1.65
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.1rem;
+            margin-bottom: 1.4rem
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem
+        }
+
+        .field label {
+            font-size: .72rem;
+            color: var(--text3);
+            letter-spacing: .08em;
+            font-weight: 600
+        }
+
+        .field input,
+        .field select {
+            background: var(--bg3);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: .875rem 1rem;
+            color: var(--text);
+            font-size: .95rem;
+            outline: none;
+            transition: all .25s;
+            appearance: none;
+            width: 100%
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--neon);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, .09)
+        }
+
+        .field select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a6a9e'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-color: var(--bg3)
+        }
+
+        .field select option {
+            background: var(--card)
+        }
+
+        .pred-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            border: none;
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 1.05rem;
+            border-radius: 14px;
+            cursor: pointer;
+            letter-spacing: .04em;
+            transition: all .2s
+        }
+
+        .pred-btn:hover {
+            opacity: .87;
+            transform: translateY(-1px)
+        }
+
+        .pred-btn:active {
+            transform: scale(.98)
+        }
+
+        .pred-results-wrap {
+            animation: slideUp .4s ease
+        }
+
+        .pred-res-hd {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: .35rem;
+            display: flex;
+            align-items: center;
+            gap: .75rem
+        }
+
+        .res-badge {
+            background: rgba(6, 255, 165, .09);
+            border: 1px solid rgba(6, 255, 165, .25);
+            border-radius: 100px;
+            padding: .3rem .9rem;
+            font-size: .72rem;
+            color: var(--neon3);
+            font-weight: 500;
+            letter-spacing: .05em
+        }
+
+        .pred-disclaimer {
+            font-size: .78rem;
+            color: var(--text3);
+            margin-bottom: 1.35rem
+        }
+
+        .pred-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--bg3);
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 1.1rem;
+            margin-bottom: .75rem;
+            cursor: pointer;
+            transition: all .22s
+        }
+
+        .pred-item:hover {
+            border-color: var(--border2);
+            background: var(--card2);
+            transform: translateX(4px)
+        }
+
+        .pred-rank-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--border2);
+            min-width: 38px;
+            text-align: center
+        }
+
+        .pred-emo {
+            font-size: 1.6rem
+        }
+
+        .pred-info {
+            flex: 1
+        }
+
+        .pred-cn {
+            font-weight: 500;
+            font-size: .95rem;
+            margin-bottom: .25rem
+        }
+
+        .pred-cl {
+            font-size: .77rem;
+            color: var(--text3)
+        }
+
+        .chance-pill {
+            border-radius: 100px;
+            padding: .3rem .85rem;
+            font-size: .72rem;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .ch-high {
+            background: rgba(52, 211, 153, .1);
+            color: var(--green);
+            border: 1px solid rgba(52, 211, 153, .3)
+        }
+
+        .ch-med {
+            background: rgba(251, 191, 36, .1);
+            color: var(--gold);
+            border: 1px solid rgba(251, 191, 36, .3)
+        }
+
+        .ch-low {
+            background: rgba(248, 113, 113, .1);
+            color: var(--red);
+            border: 1px solid rgba(248, 113, 113, .3)
+        }
+
+        /* ── Q&A ── */
+        .qa-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+            align-items: start
+        }
+
+        .qa-form-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem
+        }
+
+        .qa-form-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem
+        }
+
+        .qa-textarea {
+            width: 100%;
+            background: var(--bg3);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: .875rem 1rem;
+            color: var(--text);
+            font-size: .9rem;
+            resize: vertical;
+            min-height: 90px;
+            outline: none;
+            transition: all .25s;
+            margin-bottom: .85rem
+        }
+
+        .qa-textarea:focus {
+            border-color: var(--neon)
+        }
+
+        .qa-textarea::placeholder {
+            color: var(--text3)
+        }
+
+        .qa-selects {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .75rem;
+            margin-bottom: .85rem
+        }
+
+        .qa-sel {
+            background: var(--bg3);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: .75rem 1rem;
+            color: var(--text);
+            font-size: .85rem;
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%234a6a9e'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right .75rem center;
+            background-color: var(--bg3);
+            width: 100%
+        }
+
+        .qa-sel:focus {
+            border-color: var(--neon)
+        }
+
+        .qa-sel option {
+            background: var(--card)
+        }
+
+        .qa-sub-btn {
+            background: linear-gradient(135deg, var(--neon), var(--neon2));
+            border: none;
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            padding: .8rem 1.75rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: .88rem;
+            letter-spacing: .04em;
+            transition: all .2s
+        }
+
+        .qa-sub-btn:hover {
+            opacity: .85
+        }
+
+        .qa-list-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem
+        }
+
+        .qa-list-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700
+        }
+
+        .q-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: .85rem;
+            transition: border-color .2s
+        }
+
+        .q-card:hover {
+            border-color: var(--border2)
+        }
+
+        .q-hd {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: .75rem;
+            margin-bottom: .85rem
+        }
+
+        .q-text {
+            font-size: .935rem;
+            font-weight: 500;
+            line-height: 1.5;
+            flex: 1
+        }
+
+        .q-cat-badge {
+            background: rgba(0, 212, 255, .08);
+            border: 1px solid rgba(0, 212, 255, .18);
+            border-radius: 6px;
+            padding: .2rem .6rem;
+            font-size: .68rem;
+            color: var(--neon);
+            white-space: nowrap;
+            letter-spacing: .04em
+        }
+
+        .q-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: .75rem;
+            color: var(--text3);
+            flex-wrap: wrap
+        }
+
+        .q-college-tag {
+            color: var(--neon2);
+            font-weight: 500
+        }
+
+        .ans-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: .38rem .85rem;
+            font-size: .75rem;
+            color: var(--text2);
+            cursor: pointer;
+            transition: all .2s;
+            margin-top: .85rem
+        }
+
+        .ans-toggle:hover {
+            border-color: var(--neon);
+            color: var(--neon)
+        }
+
+        .answers-sec {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            animation: fadeIn .25s ease
+        }
+
+        .answer-item {
+            background: var(--bg3);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: .6rem
+        }
+
+        .ans-text {
+            font-size: .875rem;
+            line-height: 1.65;
+            color: var(--text2)
+        }
+
+        .ans-author {
+            font-size: .72rem;
+            color: var(--text3);
+            margin-top: .5rem
+        }
+
+        .ans-form {
+            display: flex;
+            gap: .6rem;
+            margin-top: .85rem
+        }
+
+        .ans-input {
+            flex: 1;
+            background: var(--card2);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: .65rem .875rem;
+            color: var(--text);
+            font-size: .85rem;
+            outline: none;
+            transition: border-color .2s
+        }
+
+        .ans-input:focus {
+            border-color: var(--neon)
+        }
+
+        .ans-input::placeholder {
+            color: var(--text3)
+        }
+
+        .ans-post {
+            background: var(--neon);
+            border: none;
+            color: #000;
+            font-weight: 700;
+            padding: .65rem 1.1rem;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: .8rem;
+            white-space: nowrap;
+            letter-spacing: .02em
+        }
+
+        .sw-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: 1rem
+        }
+
+        .sw-title {
+            font-size: .72rem;
+            color: var(--text3);
+            letter-spacing: .1em;
+            font-weight: 600;
+            margin-bottom: 1rem
+        }
+
+        .trending-item {
+            font-size: .82rem;
+            color: var(--text2);
+            padding: .55rem 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: color .2s;
+            display: flex;
+            align-items: flex-start;
+            gap: .5rem;
+            line-height: 1.4
+        }
+
+        .trending-item:last-child {
+            border-bottom: none
+        }
+
+        .trending-item:hover {
+            color: var(--neon)
+        }
+
+        .trending-num {
+            color: var(--text3);
+            font-size: .7rem;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            min-width: 16px;
+            margin-top: .05rem
+        }
+
+        .cat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem
+        }
+
+        .cat-p {
+            background: var(--bg3);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: .38rem .75rem;
+            font-size: .73rem;
+            color: var(--text2);
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .cat-p:hover,
+        .cat-p.active {
+            background: rgba(0, 212, 255, .09);
+            border-color: rgba(0, 212, 255, .25);
+            color: var(--neon)
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            color: var(--text3);
+            font-size: .78rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem
+        }
+
+        footer span {
+            color: var(--text2)
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:900px) {
+            .d-stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .qa-layout {
+                grid-template-columns: 1fr
+            }
+
+            .fields {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .hero-title {
+                font-size: 2rem
+            }
+
+            .stats-bar {
+                gap: 2rem
+            }
+
+            .college-grid {
+                grid-template-columns: 1fr
+            }
+
+            .d-stats {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">CampusIQ <span>BETA</span></div>
+        <div class="nav-links">
+            <button class="nav-btn active" id="nb-home" onclick="showPage('home')">Explore</button>
+            <button class="nav-btn" id="nb-predictor" onclick="showPage('predictor')">Predictor</button>
+            <button class="nav-btn" id="nb-qa" onclick="showPage('qa')">Community Q&amp;A</button>
+        </div>
+    </nav>
+
+    <!-- ═══════════ HOME ═══════════ -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <div class="hero-glow"></div>
+            <div class="hero-glow2"></div>
+            <div class="hero-badge">🎓 Discover · Compare · Decide</div>
+            <h1 class="hero-title">Find your <span class="grad">perfect college</span><br>with intelligence</h1>
+            <p class="hero-sub">Search 1,200+ colleges across India. Real data, smart filters, and insights that
+                actually help you decide.</p>
+            <div class="hero-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="main-search" placeholder="Search colleges, cities, courses like CSE, ECE..."
+                    oninput="onSearch(this.value)">
+                <button class="hero-search-btn" onclick="scrollToGrid()">Search →</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-num">1,240+</div>
+                <div class="stat-label">COLLEGES</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">85K+</div>
+                <div class="stat-label">STUDENTS HELPED</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">320+</div>
+                <div class="stat-label">CITIES COVERED</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">98%</div>
+                <div class="stat-label">DATA ACCURACY</div>
+            </div>
+        </div>
+
+        <div class="main" id="grid-section">
+            <div class="filter-bar">
+                <span class="filter-label">TYPE:</span>
+                <button class="chip active" onclick="setChipFilter('type','all',this)">All</button>
+                <button class="chip" onclick="setChipFilter('type','IIT',this)">IITs</button>
+                <button class="chip" onclick="setChipFilter('type','NIT',this)">NITs</button>
+                <button class="chip" onclick="setChipFilter('type','Private',this)">Private</button>
+                <button class="chip" onclick="setChipFilter('type','Deemed',this)">Deemed</button>
+                <span style="width:1px;background:var(--border);height:24px;margin:0 .25rem"></span>
+                <span class="filter-label">LOCATION:</span>
+                <select class="fsel" onchange="setSelectFilter('loc',this.value)">
+                    <option value="all">All India</option>
+                    <option>Delhi</option>
+                    <option>Mumbai</option>
+                    <option>Bangalore</option>
+                    <option>Hyderabad</option>
+                    <option>Chennai</option>
+                    <option>Pune</option>
+                    <option>Kharagpur</option>
+                    <option>Roorkee</option>
+                    <option>Warangal</option>
+                    <option>Trichy</option>
+                    <option>Pilani</option>
+                    <option>Manipal</option>
+                    <option>Vellore</option>
+                </select>
+                <span class="filter-label">FEES:</span>
+                <select class="fsel" onchange="setSelectFilter('fees',this.value)">
+                    <option value="all">Any</option>
+                    <option value="low">Under ₹2L/yr</option>
+                    <option value="mid">₹2L – ₹6L/yr</option>
+                    <option value="high">Above ₹6L/yr</option>
+                </select>
+            </div>
+
+            <div class="section-hd">
+                <h2 class="section-title">Top Colleges</h2>
+                <span class="badge" id="count-badge">24 colleges</span>
+            </div>
+            <div class="college-grid" id="college-grid"></div>
+            <div id="empty-state" class="empty-state" style="display:none">
+                <div class="empty-icon">🏫</div>
+                <div class="empty-title">No colleges match your filters</div>
+                <p style="font-size:.875rem">Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ DETAIL ═══════════ -->
+    <div id="page-detail" class="page">
+        <div class="main">
+            <button class="back-btn" onclick="goBack()">← Back to Colleges</button>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════ PREDICTOR ═══════════ -->
+    <div id="page-predictor" class="page">
+        <div class="main">
+            <div class="pred-wrap">
+                <div class="pred-card">
+                    <div class="pred-title">🎯 College Rank Predictor</div>
+                    <p class="pred-sub">Enter your exam and rank to discover which colleges you can realistically target
+                        — along with your admission probability.</p>
+                    <div class="fields">
+                        <div class="field">
+                            <label>ENTRANCE EXAM</label>
+                            <select id="p-exam">
+                                <option value="">Select Exam</option>
+                                <option>JEE Main</option>
+                                <option>JEE Advanced</option>
+                                <option>BITSAT</option>
+                                <option>VITEEE</option>
+                                <option>EAMCET (TS)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>YOUR RANK</label>
+                            <input type="number" id="p-rank" placeholder="e.g. 5000" min="1" max="999999">
+                        </div>
+                        <div class="field">
+                            <label>PREFERRED BRANCH</label>
+                            <select id="p-branch">
+                                <option value="">Any Branch</option>
+                                <option>Computer Science (CSE)</option>
+                                <option>Electronics &amp; Communication (ECE)</option>
+                                <option>Mechanical (ME)</option>
+                                <option>Civil (CE)</option>
+                                <option>Chemical (CH)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>CATEGORY</label>
+                            <select id="p-cat">
+                                <option value="general">General</option>
+                                <option value="obc">OBC</option>
+                                <option value="sc">SC/ST</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="pred-btn" onclick="runPredictor()">Predict My Colleges →</button>
+                </div>
+                <div id="pred-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ Q&A ═══════════ -->
+    <div id="page-qa" class="page">
+        <div class="main">
+            <div class="qa-layout">
+                <div>
+                    <div class="qa-form-card">
+                        <div class="qa-form-title">💬 Ask the Community</div>
+                        <textarea class="qa-textarea" id="q-input"
+                            placeholder="Ask anything about admissions, campus life, placements, hostel..."></textarea>
+                        <div class="qa-selects">
+                            <select class="qa-sel" id="q-col">
+                                <option value="">Select College (optional)</option>
+                                <option>IIT Bombay</option>
+                                <option>IIT Delhi</option>
+                                <option>IIT Madras</option>
+                                <option>IIT Kharagpur</option>
+                                <option>IIT Roorkee</option>
+                                <option>NIT Warangal</option>
+                                <option>BITS Pilani</option>
+                                <option>NIT Trichy</option>
+                                <option>VIT Vellore</option>
+                                <option>Manipal Institute</option>
+                                <option>DTU Delhi</option>
+                            </select>
+                            <select class="qa-sel" id="q-cat">
+                                <option value="">Category</option>
+                                <option>Admissions</option>
+                                <option>Campus Life</option>
+                                <option>Placements</option>
+                                <option>Academics</option>
+                                <option>Hostel</option>
+                                <option>Fees</option>
+                                <option>General</option>
+                            </select>
+                        </div>
+                        <button class="qa-sub-btn" onclick="postQ()">Post Question →</button>
+                    </div>
+
+                    <div class="qa-list-hd">
+                        <span class="qa-list-title">All Questions</span>
+                        <select class="fsel" id="qa-filter-sel" onchange="filterQAs(this.value)">
+                            <option value="all">All Categories</option>
+                            <option>Admissions</option>
+                            <option>Campus Life</option>
+                            <option>Placements</option>
+                            <option>Academics</option>
+                            <option>Hostel</option>
+                            <option>Fees</option>
+                        </select>
+                    </div>
+                    <div id="qa-list"></div>
+                </div>
+
+                <div>
+                    <div class="sw-card">
+                        <div class="sw-title">🔥 TRENDING QUESTIONS</div>
+                        <div class="trending-item"><span class="trending-num">1</span>JEE cutoff for IIT Bombay CSE
+                            2024?</div>
+                        <div class="trending-item"><span class="trending-num">2</span>BITS Pilani vs NIT Warangal for
+                            ECE?</div>
+                        <div class="trending-item"><span class="trending-num">3</span>CGPA importance for campus
+                            placements?</div>
+                        <div class="trending-item"><span class="trending-num">4</span>Best NITs for Mechanical
+                            Engineering?</div>
+                        <div class="trending-item"><span class="trending-num">5</span>Hostel facilities at IIT Madras?
+                        </div>
+                    </div>
+                    <div class="sw-card">
+                        <div class="sw-title">📂 FILTER BY CATEGORY</div>
+                        <div class="cat-pills">
+                            <span class="cat-p active" onclick="filterQACat('all',this)">All</span>
+                            <span class="cat-p" onclick="filterQACat('Admissions',this)">Admissions</span>
+                            <span class="cat-p" onclick="filterQACat('Placements',this)">Placements</span>
+                            <span class="cat-p" onclick="filterQACat('Campus Life',this)">Campus Life</span>
+                            <span class="cat-p" onclick="filterQACat('Academics',this)">Academics</span>
+                            <span class="cat-p" onclick="filterQACat('Hostel',this)">Hostel</span>
+                            <span class="cat-p" onclick="filterQACat('Fees',this)">Fees</span>
+                        </div>
+                    </div>
+                    <div class="sw-card">
+                        <div class="sw-title">📊 QUICK STATS</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+                            <div style="background:var(--bg3);border-radius:10px;padding:.75rem;text-align:center">
+                                <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--neon)"
+                                    id="q-count">6</div>
+                                <div style="font-size:.65rem;color:var(--text3);letter-spacing:.06em;margin-top:.2rem">
+                                    QUESTIONS</div>
+                            </div>
+                            <div style="background:var(--bg3);border-radius:10px;padding:.75rem;text-align:center">
+                                <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--neon3)"
+                                    id="a-count">14</div>
+                                <div style="font-size:.65rem;color:var(--text3);letter-spacing:.06em;margin-top:.2rem">
+                                    ANSWERS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2024 CampusIQ · Track B — College Discovery Platform · Built for <span>Full Stack Developer
+            Internship</span></footer>
+
+    <script>
+        const COLLEGES = [
+            {
+                id: 1, name: "IIT Bombay", loc: "Mumbai, Maharashtra", type: "IIT", e: "🔬", fees: "₹2.3L/yr", feesRaw: 2.3, rating: 4.8, nirf: 3, placement: 96, avgPkg: "₹28 LPA", color: "#0ea5e9",
+                desc: "Premier technical institute and India's top innovation hub with world-class research facilities and the country's most vibrant startup ecosystem.",
+                courses: ["CSE", "ECE", "ME", "CE", "Chemical"],
+                placements: [{ b: "CSE", avg: "₹32L", high: "₹1.2 Cr", rate: 98 }, { b: "ECE", avg: "₹24L", high: "₹80L", rate: 95 }, { b: "ME", avg: "₹18L", high: "₹60L", rate: 92 }],
+                reviews: [{ n: "Arjun M", batch: "B.Tech 2023", r: 5, t: "Incredible experience — best faculty and peer group in India. Placements are exceptional and the startup culture is unmatched." }, { n: "Priya S", batch: "M.Tech 2022", r: 5, t: "Research culture is extraordinary. The clubs and extra-curriculars are world-class. Powai is a beautiful campus." }]
+            },
+            {
+                id: 2, name: "IIT Delhi", loc: "New Delhi, Delhi", type: "IIT", e: "🏛️", fees: "₹2.2L/yr", feesRaw: 2.2, rating: 4.8, nirf: 2, placement: 95, avgPkg: "₹27 LPA", color: "#8b5cf6",
+                desc: "Located in the capital, IIT Delhi excels in research, entrepreneurship, and industry connections leveraging Delhi NCR's massive tech and startup ecosystem.",
+                courses: ["CSE", "ECE", "ME", "CE", "Textile"],
+                placements: [{ b: "CSE", avg: "₹30L", high: "₹1 Cr", rate: 97 }, { b: "ECE", avg: "₹22L", high: "₹75L", rate: 94 }, { b: "ME", avg: "₹17L", high: "₹52L", rate: 90 }],
+                reviews: [{ n: "Rahul K", batch: "B.Tech 2023", r: 5, t: "Delhi location is a massive advantage. Enormous industry exposure, events, and startup culture that other IITs can't match." }, { n: "Neha G", batch: "MBA 2022", r: 4, t: "Management school has fantastic industry ties and a growing alumni network. Placement stats are very strong." }]
+            },
+            {
+                id: 3, name: "IIT Madras", loc: "Chennai, Tamil Nadu", type: "IIT", e: "🌊", fees: "₹2.1L/yr", feesRaw: 2.1, rating: 4.9, nirf: 1, placement: 94, avgPkg: "₹26 LPA", color: "#06b6d4",
+                desc: "India's NIRF #1 ranked institute for 8 consecutive years. Known for deep-tech research and the strongest alumni network in South India.",
+                courses: ["CSE", "ECE", "ME", "Chemical", "Biotech"],
+                placements: [{ b: "CSE", avg: "₹29L", high: "₹95L", rate: 96 }, { b: "Chemical", avg: "₹16L", high: "₹45L", rate: 90 }, { b: "Biotech", avg: "₹12L", high: "₹30L", rate: 82 }],
+                reviews: [{ n: "Karthik V", batch: "B.Tech 2022", r: 5, t: "NIRF #1 for a reason. Research output is extraordinary and placement numbers keep improving year on year." }, { n: "Divya R", batch: "M.Tech 2023", r: 5, t: "Beautiful residential campus. The startup ecosystem here is really thriving and the deer on campus are a bonus!" }]
+            },
+            {
+                id: 4, name: "IIT Kharagpur", loc: "Kharagpur, West Bengal", type: "IIT", e: "🏗️", fees: "₹2.0L/yr", feesRaw: 2.0, rating: 4.7, nirf: 5, placement: 93, avgPkg: "₹24 LPA", color: "#f59e0b",
+                desc: "India's oldest IIT with a massive 2100-acre campus, rich legacy spanning 7 decades, and the widest range of engineering disciplines.",
+                courses: ["CSE", "ECE", "ME", "CE", "Mining", "Architecture"],
+                placements: [{ b: "CSE", avg: "₹27L", high: "₹90L", rate: 95 }, { b: "ME", avg: "₹16L", high: "₹50L", rate: 91 }, { b: "CE", avg: "₹13L", high: "₹38L", rate: 87 }],
+                reviews: [{ n: "Sourav D", batch: "B.Tech 2023", r: 4, t: "Rich legacy and phenomenal alumni network. KGP is a world unto itself — you'll never want to leave." }, { n: "Ananya P", batch: "Dual 2022", r: 4, t: "Massive campus with tons of research opportunities. Very self-sufficient ecosystem." }]
+            },
+            {
+                id: 5, name: "IIT Roorkee", loc: "Roorkee, Uttarakhand", type: "IIT", e: "⚙️", fees: "₹2.1L/yr", feesRaw: 2.1, rating: 4.7, nirf: 6, placement: 91, avgPkg: "₹23 LPA", color: "#10b981",
+                desc: "Asia's oldest technical university with cutting-edge earthquake engineering, water resources, and civil engineering research programs.",
+                courses: ["CSE", "ECE", "CE", "ME", "EE", "Architecture"],
+                placements: [{ b: "CSE", avg: "₹26L", high: "₹85L", rate: 94 }, { b: "CE", avg: "₹14L", high: "₹40L", rate: 89 }, { b: "EE", avg: "₹18L", high: "₹55L", rate: 91 }],
+                reviews: [{ n: "Vikram S", batch: "B.Tech 2023", r: 4, t: "Roorkee has beautiful hill-station vibes. Particularly strong in traditional engineering branches and government sector placement." }, { n: "Shreya T", batch: "M.Tech 2022", r: 5, t: "Hydrology and civil research are world-class. Great faculty and serene campus environment." }]
+            },
+            {
+                id: 6, name: "NIT Warangal", loc: "Warangal, Telangana", type: "NIT", e: "🎓", fees: "₹1.4L/yr", feesRaw: 1.4, rating: 4.5, nirf: 14, placement: 88, avgPkg: "₹18 LPA", color: "#f97316",
+                desc: "Premier NIT in South India with excellent engineering programs and powerful industry connections via the Hyderabad tech corridor.",
+                courses: ["CSE", "ECE", "ME", "CE", "EE", "Chemical"],
+                placements: [{ b: "CSE", avg: "₹20L", high: "₹60L", rate: 92 }, { b: "ECE", avg: "₹14L", high: "₹40L", rate: 88 }, { b: "ME", avg: "₹10L", high: "₹25L", rate: 83 }],
+                reviews: [{ n: "Sai P", batch: "B.Tech 2023", r: 5, t: "Best NIT in South India — Hyderabad's proximity gives massive industry exposure. CSE placements increasingly rival older IITs." }, { n: "Kavya M", batch: "B.Tech 2022", r: 4, t: "Great campus and dedicated faculty. The peer group is highly competitive and motivating." }]
+            },
+            {
+                id: 7, name: "BITS Pilani", loc: "Pilani, Rajasthan", type: "Private", e: "🌵", fees: "₹5.2L/yr", feesRaw: 5.2, rating: 4.7, nirf: 27, placement: 92, avgPkg: "₹22 LPA", color: "#ec4899",
+                desc: "India's top private university. Renowned for its unique Practice School (PS) program, CGPA-based freedom, and vibrant startup culture.",
+                courses: ["CSE", "ECE", "ME", "Pharmacy", "Bio"],
+                placements: [{ b: "CSE", avg: "₹24L", high: "₹90L", rate: 94 }, { b: "ECE", avg: "₹18L", high: "₹55L", rate: 90 }, { b: "Pharmacy", avg: "₹10L", high: "₹28L", rate: 82 }],
+                reviews: [{ n: "Arnav G", batch: "B.Tech 2023", r: 5, t: "BITS gives unparalleled academic freedom. The Practice School internship is a unique, real-world experience no other college offers." }, { n: "Sia J", batch: "B.Tech 2022", r: 4, t: "Great peer group and culture. Pilani is remote but the campus creates its own universe." }]
+            },
+            {
+                id: 8, name: "NIT Trichy", loc: "Trichy, Tamil Nadu", type: "NIT", e: "🌴", fees: "₹1.3L/yr", feesRaw: 1.3, rating: 4.5, nirf: 9, placement: 87, avgPkg: "₹17 LPA", color: "#14b8a6",
+                desc: "Consistently in India's top 10 NITs with strong academics, a vibrant campus culture, and excellent placement record in Tamil Nadu.",
+                courses: ["CSE", "ECE", "ME", "CE", "ICE", "Production"],
+                placements: [{ b: "CSE", avg: "₹19L", high: "₹55L", rate: 91 }, { b: "ICE", avg: "₹15L", high: "₹40L", rate: 87 }, { b: "ME", avg: "₹12L", high: "₹32L", rate: 85 }],
+                reviews: [{ n: "Rajan K", batch: "B.Tech 2023", r: 4, t: "Top NIT for a reason — very competitive peer group and excellent faculty. Strong alumni network across South India." }, { n: "Meera S", batch: "B.Tech 2022", r: 4, t: "Trichy is a great city. Placement culture is excellent and student culture is quite active." }]
+            },
+            {
+                id: 9, name: "VIT Vellore", loc: "Vellore, Tamil Nadu", type: "Private", e: "🏢", fees: "₹3.8L/yr", feesRaw: 3.8, rating: 4.2, nirf: 19, placement: 85, avgPkg: "₹13 LPA", color: "#a78bfa",
+                desc: "Large private university with 20,000+ students, excellent infrastructure, and the strongest MNC recruitment drive in South Indian private sector.",
+                courses: ["CSE", "ECE", "ME", "CE", "Biotech", "Chemical"],
+                placements: [{ b: "CSE", avg: "₹14L", high: "₹42L", rate: 88 }, { b: "ECE", avg: "₹10L", high: "₹28L", rate: 84 }, { b: "ME", avg: "₹8L", high: "₹20L", rate: 79 }],
+                reviews: [{ n: "Prathik N", batch: "B.Tech 2023", r: 4, t: "Large campus with great facilities. Many top MNCs visit specifically for recruitment. Very strong for CSE and ECE." }, { n: "Anjali R", batch: "B.Tech 2022", r: 3, t: "Very big university — both a feature and limitation. Academic rigor could be higher. Great infrastructure though." }]
+            },
+            {
+                id: 10, name: "NIT Surathkal", loc: "Mangalore, Karnataka", type: "NIT", e: "🌊", fees: "₹1.4L/yr", feesRaw: 1.4, rating: 4.4, nirf: 20, placement: 85, avgPkg: "₹15 LPA", color: "#0ea5e9",
+                desc: "Scenic coastal NIT with strong technical programs and a growing placement track record fueled by proximity to Bangalore's tech industry.",
+                courses: ["CSE", "ECE", "ME", "CE", "Mining", "IT"],
+                placements: [{ b: "CSE", avg: "₹17L", high: "₹48L", rate: 89 }, { b: "ME", avg: "₹11L", high: "₹28L", rate: 83 }, { b: "CE", avg: "₹9L", high: "₹22L", rate: 78 }],
+                reviews: [{ n: "Yash K", batch: "B.Tech 2023", r: 4, t: "Beautiful campus by the Arabian Sea. Great faculty and solid placements — Bangalore proximity helps a lot." }, { n: "Rekha M", batch: "M.Tech 2022", r: 4, t: "Research labs are well-equipped. Mangalore location is peaceful and the campus is stunning." }]
+            },
+            {
+                id: 11, name: "Manipal Institute", loc: "Manipal, Karnataka", type: "Deemed", e: "🏨", fees: "₹4.5L/yr", feesRaw: 4.5, rating: 4.1, nirf: 56, placement: 82, avgPkg: "₹11 LPA", color: "#f43f5e",
+                desc: "Premier deemed university with a unique residential township model and strong international academic connections across 30+ countries.",
+                courses: ["CSE", "ECE", "ME", "Biotech", "Pharmacy", "Architecture"],
+                placements: [{ b: "CSE", avg: "₹12L", high: "₹35L", rate: 85 }, { b: "Biotech", avg: "₹8L", high: "₹18L", rate: 72 }, { b: "ME", avg: "₹7L", high: "₹16L", rate: 70 }],
+                reviews: [{ n: "Tanvi A", batch: "B.Tech 2023", r: 4, t: "Manipal is an experience — a fully self-sufficient town. Great networking, cultural scene, and international exchange programs." }, { n: "Dev P", batch: "B.Tech 2022", r: 3, t: "Fees are on the higher side and academics vary by department. But campus life is genuinely amazing." }]
+            },
+            {
+                id: 12, name: "DTU Delhi", loc: "Delhi, Delhi", type: "NIT", e: "🏙️", fees: "₹2.0L/yr", feesRaw: 2.0, rating: 4.3, nirf: 36, placement: 84, avgPkg: "₹14 LPA", color: "#64748b",
+                desc: "Top state university in Delhi NCR with a strong tech culture, proximity to the capital's startup scene, and improving placement track record.",
+                courses: ["CSE", "ECE", "ME", "CE", "Biotech", "Software"],
+                placements: [{ b: "CSE", avg: "₹16L", high: "₹50L", rate: 87 }, { b: "ECE", avg: "₹12L", high: "₹32L", rate: 83 }, { b: "ME", avg: "₹9L", high: "₹22L", rate: 79 }],
+                reviews: [{ n: "Mohit S", batch: "B.Tech 2023", r: 4, t: "Best value college in Delhi NCR. Industry connections and internship opportunities are excellent thanks to Delhi location." }, { n: "Trisha B", batch: "B.Tech 2022", r: 4, t: "Being in Delhi is a huge networking advantage. Placements have improved significantly over the past 2–3 years." }]
+            },
+        ];
+
+        const PRED = {
+            "JEE Main": [{ r: [1, 1500], i: [0, 1, 2], ch: ["High", "High", "High"] }, { r: [1501, 5000], i: [0, 1, 2, 3, 4], ch: ["Med", "Med", "Med", "Med", "Med"] }, { r: [5001, 15000], i: [5, 7, 9, 11], ch: ["High", "High", "Med", "Med"] }, { r: [15001, 50000], i: [6, 8, 10, 11], ch: ["High", "High", "Med", "Low"] }, { r: [50001, 999999], i: [8, 10, 11], ch: ["Low", "Low", "Low"] }],
+            "JEE Advanced": [{ r: [1, 300], i: [0, 1, 2], ch: ["High", "High", "High"] }, { r: [301, 800], i: [0, 1, 2, 3], ch: ["Med", "Med", "High", "High"] }, { r: [801, 2500], i: [2, 3, 4, 5], ch: ["Low", "High", "High", "High"] }, { r: [2501, 99999], i: [5, 6, 7, 9], ch: ["Low", "Med", "Med", "Med"] }],
+            "BITSAT": [{ r: [1, 220], i: [6, 0, 1], ch: ["High", "Med", "Low"] }, { r: [221, 300], i: [6, 8, 10], ch: ["Med", "High", "High"] }, { r: [301, 999], i: [8, 10, 11], ch: ["Low", "Med", "Med"] }],
+            "VITEEE": [{ r: [1, 500], i: [8, 10], ch: ["High", "High"] }, { r: [501, 2000], i: [8, 11], ch: ["Med", "High"] }, { r: [2001, 99999], i: [8, 11, 10], ch: ["Low", "Med", "Low"] }],
+            "EAMCET (TS)": [{ r: [1, 300], i: [5, 11], ch: ["High", "High"] }, { r: [301, 2000], i: [5, 11, 9], ch: ["Med", "High", "High"] }, { r: [2001, 99999], i: [11, 9, 10], ch: ["Low", "Med", "Low"] }],
+        };
+
+        let filters = { type: 'all', loc: 'all', fees: 'all' };
+        let searchQ = '';
+        let qaFil = 'all';
+        let prevPage = 'home';
+
+        const QAS = [
+            {
+                id: 1, q: "What is the expected JEE Mains cutoff for NIT Warangal CSE in 2024?", col: "NIT Warangal", cat: "Admissions", time: "2h ago", views: 342,
+                answers: [{ t: "Based on 2023 data, the General category cutoff for NIT Warangal CSE hovers around 6,000–7,500 rank in JEE Mains. OBC around 3,000–4,000. It increases slightly each year.", a: "Alumni NIT-W 2020" }, { t: "Always check JoSAA counselling data from previous years — home state quota gives 50% seats at lower cutoffs.", a: "Student Counsellor" }]
+            },
+            {
+                id: 2, q: "Is BITS Pilani worth the high fees compared to an NIT?", col: "BITS Pilani", cat: "Admissions", time: "5h ago", views: 589,
+                answers: [{ t: "For CSE, BITS Pilani placement matches IIT Roorkee/Kharagpur level. The Practice School (PS) internship program is truly unique. ROI in CSE/ECE is very strong — worth it if you can afford it.", a: "BITS Pilani Grad 2022" }]
+            },
+            {
+                id: 3, q: "How is hostel life at IIT Madras?", col: "IIT Madras", cat: "Hostel", time: "1d ago", views: 215,
+                answers: [{ t: "Hostels are excellent — each hostel has a dedicated mess, common room, and gym access. WiFi speeds are very good. The newer hostels like Godavari are exceptionally well equipped.", a: "IIT Madras Student" }]
+            },
+            {
+                id: 4, q: "Which IIT is best for Mechanical Engineering placements?", col: "", cat: "Placements", time: "2d ago", views: 780,
+                answers: [{ t: "IIT Bombay and IIT Delhi consistently top ME placements — TATA, L&T, Cummins all recruit heavily. IIT Madras is excellent for research-focused ME students targeting PSUs and international roles.", a: "ME Professional" }, { t: "IIT Roorkee is also underrated for ME — strong in core manufacturing and heavy engineering segments.", a: "Alumni 2021" }]
+            },
+            {
+                id: 5, q: "Can I get CSE at VIT Vellore with JEE Mains 40th percentile?", col: "VIT Vellore", cat: "Admissions", time: "3d ago", views: 234,
+                answers: [{ t: "VIT conducts its own exam — VITEEE — which is separate from JEE Mains. Scoring 140+/180 in VITEEE should get you CSE at Vellore campus. JEE percentile is not directly applicable.", a: "VIT Student 2023" }]
+            },
+            {
+                id: 6, q: "What is the average package at NIT Trichy for ECE branch?", col: "NIT Trichy", cat: "Placements", time: "4d ago", views: 421,
+                answers: [{ t: "NIT Trichy ECE average is around ₹12–15 LPA. Qualcomm, Samsung, TI, and Microchip visit regularly. Top offer last year was ₹40L from a US-based semiconductor firm.", a: "NIT Trichy ECE 2022" }]
+            },
+        ];
+
+        let qaData = [...QAS];
+
+        function showPage(page) {
+            prevPage = document.querySelector('.page.active')?.id?.replace('page-', '') || 'home';
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page-' + page).classList.add('active');
+            const nb = document.getElementById('nb-' + page);
+            if (nb) nb.classList.add('active');
+            if (page === 'home') renderGrid();
+            if (page === 'qa') renderQA();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function goBack() { showPage('home') }
+
+        function onSearch(v) { searchQ = v.toLowerCase(); renderGrid() }
+        function scrollToGrid() { document.getElementById('grid-section').scrollIntoView({ behavior: 'smooth' }) }
+        function setChipFilter(key, val, el) {
+            filters[key] = val;
+            el.closest('.filter-bar').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            renderGrid();
+        }
+        function setSelectFilter(key, val) { filters[key] = val; renderGrid() }
+        function feesOk(raw, f) { if (f === 'low') return raw < 2; if (f === 'mid') return raw >= 2 && raw <= 6; if (f === 'high') return raw > 6; return true }
+
+        function renderGrid() {
+            const filtered = COLLEGES.filter(c => {
+                const t = filters.type === 'all' || c.type === filters.type;
+                const l = filters.loc === 'all' || c.loc.toLowerCase().includes(filters.loc.toLowerCase());
+                const f = feesOk(c.feesRaw, filters.fees);
+                const s = !searchQ || c.name.toLowerCase().includes(searchQ) || c.loc.toLowerCase().includes(searchQ) || c.courses.some(cr => cr.toLowerCase().includes(searchQ));
+                return t && l && f && s;
+            });
+            const grid = document.getElementById('college-grid');
+            const empty = document.getElementById('empty-state');
+            document.getElementById('count-badge').textContent = filtered.length + ' colleges';
+            if (!filtered.length) { grid.innerHTML = ''; empty.style.display = 'block'; return }
+            empty.style.display = 'none';
+            grid.innerHTML = filtered.map((c, i) => `
+    <div class="college-card" style="animation-delay:${i * 0.05}s" onclick="openDetail(${c.id})">
+      <div class="card-banner" style="background:linear-gradient(135deg,${c.color}20,${c.color}35)">
+        <span class="card-banner-emoji">${c.e}</span>
+        <span class="card-nirf">#${c.nirf} NIRF</span>
+        <span class="card-type type-${c.type}">${c.type}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-row1">
+          <div class="c-name">${c.name}</div>
+          <span class="card-arrow">→</span>
+        </div>
+        <div class="c-loc">📍 ${c.loc}</div>
+        <div class="card-meta">
+          <div class="meta-box"><div class="meta-lbl">FEES/YEAR</div><div class="meta-val" style="color:var(--neon)">${c.fees}</div></div>
+          <div class="meta-box"><div class="meta-lbl">AVG PACKAGE</div><div class="meta-val" style="color:var(--neon3)">${c.avgPkg}</div></div>
+          <div class="meta-box"><div class="meta-lbl">PLACEMENT</div><div class="meta-val">${c.placement}%</div></div>
+          <div class="meta-box"><div class="meta-lbl">RATING</div><div class="meta-val" style="color:var(--gold)">⭐ ${c.rating}</div></div>
+        </div>
+        <div class="card-courses">
+          ${c.courses.slice(0, 4).map(cr => `<span class="course-tag">${cr}</span>`).join('')}
+          ${c.courses.length > 4 ? `<span class="course-tag">+${c.courses.length - 4} more</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+        }
+
+        function openDetail(id) {
+            const c = COLLEGES.find(x => x.id === id);
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('page-detail').classList.add('active');
+            document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero" data-bg="${c.e}">
+      <div class="detail-hero-accent" style="background:linear-gradient(90deg,${c.color},${c.color}80,transparent)"></div>
+      <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap">
+        <div style="font-size:4rem">${c.e}</div>
+        <div style="flex:1">
+          <h1 class="d-title">${c.name}</h1>
+          <div class="d-meta-row">
+            <span style="font-size:.9rem;color:var(--text2)">📍 ${c.loc}</span>
+            <span class="d-badge type-${c.type}">${c.type}</span>
+            <span class="d-badge" style="background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);color:var(--neon)">#${c.nirf} NIRF 2024</span>
+          </div>
+          <p class="d-desc">${c.desc}</p>
+          <div class="d-stats">
+            <div class="d-stat"><div class="d-stat-v">${c.fees}</div><div class="d-stat-l">FEES / YEAR</div></div>
+            <div class="d-stat"><div class="d-stat-v">${c.placement}%</div><div class="d-stat-l">PLACEMENT RATE</div></div>
+            <div class="d-stat"><div class="d-stat-v">${c.avgPkg}</div><div class="d-stat-l">AVG PACKAGE</div></div>
+            <div class="d-stat"><div class="d-stat-v" style="color:var(--gold)">⭐ ${c.rating}</div><div class="d-stat-l">STUDENT RATING</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('courses',this)">📚 Courses</button>
+      <button class="tab" onclick="showTab('placements',this)">💼 Placements</button>
+      <button class="tab" onclick="showTab('reviews',this)">⭐ Reviews</button>
+    </div>
+    <div id="tp-courses" class="tab-panel active">
+      <table class="dt">
+        <thead><tr><th>COURSE</th><th>DURATION</th><th>SEATS</th><th>ENTRANCE</th></tr></thead>
+        <tbody>${c.courses.map(cr => `<tr>
+          <td style="font-weight:500">${{ CSE: 'Computer Science & Engineering', ECE: 'Electronics & Communication', ME: 'Mechanical Engineering', CE: 'Civil Engineering', Chemical: 'Chemical Engineering', EE: 'Electrical Engineering', Biotech: 'Biotechnology', ICE: 'Instrumentation & Control', Architecture: 'Architecture', IT: 'Information Technology', Mining: 'Mining Engineering', Software: 'Software Engineering', Pharmacy: 'Pharmacy', Production: 'Production Engineering', Textile: 'Textile Technology', Bio: 'Biological Sciences' }[cr] || cr}</td>
+          <td style="color:var(--text2)">4 Years</td>
+          <td style="color:var(--text2)">${Math.floor(Math.random() * 40 + 25)}</td>
+          <td><span style="background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.18);border-radius:6px;padding:.2rem .55rem;font-size:.72rem;color:var(--neon)">${c.type === 'IIT' ? 'JEE Advanced' : c.type === 'Private' ? 'Institute Exam' : 'JEE Main'}</span></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div id="tp-placements" class="tab-panel">
+      ${c.placements.map(p => `<div class="pl-row">
+        <div class="pl-info"><span class="pl-branch">${p.b}</span><span class="pl-high">Highest: <span style="color:var(--neon)">${p.high}</span></span></div>
+        <div class="pl-sub"><span>Average: <span style="color:var(--neon3)">${p.avg}</span></span><span>Placement Rate: <span style="color:var(--text)">${p.rate}%</span></span></div>
+        <div class="pl-bar"><div class="pl-fill" style="width:${p.rate}%"></div></div>
+      </div>`).join('')}
+    </div>
+    <div id="tp-reviews" class="tab-panel">
+      ${c.reviews.map(r => `<div class="review">
+        <div class="rev-head">
+          <div class="avatar" style="background:${c.color}25;color:${c.color}">${r.n.split(' ').map(w => w[0]).join('')}</div>
+          <div><div class="rev-name">${r.n}</div><div class="rev-batch">${r.batch}</div></div>
+          <div class="rev-rating">${'⭐'.repeat(r.r)} ${r.r}/5</div>
+        </div>
+        <p class="rev-text">${r.t}</p>
+      </div>`).join('')}
+    </div>
+  `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(id, el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('tp-' + id).classList.add('active');
+        }
+
+        function runPredictor() {
+            const exam = document.getElementById('p-exam').value;
+            const rank = parseInt(document.getElementById('p-rank').value);
+            const branch = document.getElementById('p-branch').value;
+            const cat = document.getElementById('p-cat').value;
+            const out = document.getElementById('pred-output');
+            if (!exam || !rank) { out.innerHTML = `<div class="pred-card" style="border-color:rgba(248,113,113,.3);"><p style="color:var(--red)">⚠️ Please select an exam and enter your rank to continue.</p></div>`; return }
+            const catMult = cat === 'general' ? 1 : cat === 'obc' ? 0.75 : 0.5;
+            const effRank = Math.round(rank * catMult);
+            const tierData = PRED[exam];
+            if (!tierData) { out.innerHTML = `<div class="pred-card"><p style="color:var(--text2)">Exam data not available yet.</p></div>`; return }
+            let tier = tierData.find(t => effRank >= t.r[0] && effRank <= t.r[1]);
+            if (!tier) tier = tierData[tierData.length - 1];
+            const results = tier.i.map((idx, i) => ({ ...COLLEGES[idx], chance: tier.ch[i] || 'Low' })).filter(Boolean);
+            out.innerHTML = `<div class="pred-results-wrap">
+    <div class="pred-card">
+      <div class="pred-res-hd">🎯 ${results.length} Colleges Found <span class="res-badge">${exam} · Rank ${rank.toLocaleString()}${cat !== 'general' ? ' · ' + cat.toUpperCase() : ''}</span></div>
+      <p class="pred-disclaimer">Based on previous year closing ranks. Actual cutoffs may vary. Use as a reference, not a guarantee.</p>
+      ${results.map((c, i) => `<div class="pred-item" onclick="openDetail(${c.id})">
+        <div class="pred-rank-num">${i + 1}</div>
+        <div class="pred-emo">${c.e}</div>
+        <div class="pred-info">
+          <div class="pred-cn">${c.name}</div>
+          <div class="pred-cl">📍 ${c.loc} &nbsp;·&nbsp; ${c.fees}</div>
+        </div>
+        <span class="chance-pill ${c.chance === 'High' ? 'ch-high' : c.chance === 'Med' ? 'ch-med' : 'ch-low'}">${c.chance === 'High' ? 'High Chance' : c.chance === 'Med' ? 'Medium Chance' : 'Low Chance'}</span>
+      </div>`).join('')}
+    </div>
+  </div>`;
+        }
+
+        function renderQA(fil) {
+            const f = fil || qaFil;
+            const list = qaData.filter(q => f === 'all' || q.cat === f);
+            const container = document.getElementById('qa-list');
+            if (!container) return;
+            container.innerHTML = list.length ? list.map(q => `<div class="q-card">
+    <div class="q-hd"><span class="q-text">${q.q}</span><span class="q-cat-badge">${q.cat}</span></div>
+    <div class="q-meta">
+      ${q.col ? `<span class="q-college-tag">🏛 ${q.col}</span>` : ''}
+      <span>🕐 ${q.time}</span><span>👁 ${q.views} views</span><span>💬 ${q.answers.length} answer${q.answers.length !== 1 ? 's' : ''}</span>
+    </div>
+    <button class="ans-toggle" onclick="toggleAns(${q.id},this)">View ${q.answers.length} Answer${q.answers.length !== 1 ? 's' : ''}</button>
+    <div id="ans-${q.id}" style="display:none" class="answers-sec">
+      ${q.answers.map(a => `<div class="answer-item"><p class="ans-text">${a.t}</p><div class="ans-author">— ${a.a}</div></div>`).join('')}
+      <div class="ans-form">
+        <input class="ans-input" id="ai-${q.id}" placeholder="Write your answer...">
+        <button class="ans-post" onclick="addAns(${q.id})">Post</button>
+      </div>
+    </div>
+  </div>`).join('') : `<div class="empty-state"><div class="empty-icon">💬</div><div class="empty-title">No questions in this category</div><p style="font-size:.875rem">Be the first to ask!</p></div>`;
+            updateQAStats();
+        }
+        function toggleAns(id, btn) {
+            const sec = document.getElementById('ans-' + id);
+            const show = sec.style.display === 'none';
+            sec.style.display = show ? 'block' : 'none';
+            const q = qaData.find(x => x.id === id);
+            btn.textContent = show ? 'Hide Answers' : `View ${q.answers.length} Answer${q.answers.length !== 1 ? 's' : ''}`;
+        }
+        function addAns(id) {
+            const inp = document.getElementById('ai-' + id);
+            const v = inp.value.trim(); if (!v) return;
+            const q = qaData.find(x => x.id === id);
+            q.answers.push({ t: v, a: "You (just now)" });
+            inp.value = '';
+            renderQA();
+            setTimeout(() => { const s = document.getElementById('ans-' + id); if (s) { s.style.display = 'block'; const b = s.previousElementSibling; if (b) b.textContent = `Hide Answers` } }, 50);
+        }
+        function postQ() {
+            const t = document.getElementById('q-input').value.trim();
+            const col = document.getElementById('q-col').value;
+            const cat = document.getElementById('q-cat').value || 'General';
+            if (!t) return;
+            qaData.unshift({ id: Date.now(), q: t, col, cat, time: 'Just now', views: 1, answers: [] });
+            document.getElementById('q-input').value = '';
+            document.getElementById('q-col').value = '';
+            document.getElementById('q-cat').value = '';
+            renderQA();
+        }
+        function filterQAs(v) { qaFil = v; renderQA() }
+        function filterQACat(v, el) {
+            qaFil = v;
+            document.querySelectorAll('.cat-p').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('qa-filter-sel').value = v;
+            renderQA();
+        }
+        function updateQAStats() {
+            const qc = document.getElementById('q-count');
+            const ac = document.getElementById('a-count');
+            if (qc) qc.textContent = qaData.length;
+            if (ac) ac.textContent = qaData.reduce((s, q) => s + q.answers.length, 0);
+        }
+
+        renderGrid();
+    </script>
+</body>
+
+</html>
